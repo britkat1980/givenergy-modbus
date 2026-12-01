@@ -40,7 +40,7 @@ def test_bcu_from_synthetic_registers():
             IR(83): 1000,  # charge_energy_total = 100.0 kWh
             IR(98): 2000,  # nominal_capacity_ah = 200.0 Ah
             IR(99): 1800,  # remaining_capacity_ah = 180.0 Ah
-            IR(100): 120,  # number_of_cycles = 12.0
+            IR(100): 885,  # number_of_cycles = 885 (a whole count, not deci)
             # Diagnostic tail (IR(107)–IR(119)) — raw read-back
             IR(107): 7,  # fan_fault_code
             IR(113): 1,  # self_check_status
@@ -63,7 +63,7 @@ def test_bcu_from_synthetic_registers():
     assert bcu.charge_energy_total == 100.0  # type: ignore[attr-defined]
     assert bcu.battery_nominal_capacity_ah == 200.0  # type: ignore[attr-defined]
     assert bcu.remaining_battery_capacity_ah == 180.0  # type: ignore[attr-defined]
-    assert bcu.number_of_cycles == pytest.approx(12.0)  # type: ignore[attr-defined]
+    assert bcu.number_of_cycles == 885  # type: ignore[attr-defined]
     # IR(70) = 1 → PRECHARGING; raw status stays available alongside the typed label
     assert bcu.status == 1  # type: ignore[attr-defined]
     assert bcu.status_label is BcuStatus.PRECHARGING  # type: ignore[attr-defined]

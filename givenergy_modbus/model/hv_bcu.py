@@ -89,7 +89,9 @@ class BcuRegisterGetter(RegisterGetter):
         # nominal capacity in Ah (deci); kWh conversion is left to callers
         "battery_nominal_capacity_ah": Def(C.deci, None, IR(98)),
         "remaining_battery_capacity_ah": Def(C.deci, None, IR(99)),
-        "number_of_cycles": Def(C.deci, None, IR(100)),
+        # A whole count, unscaled: IR(100) Packn_CycleAddTimes, "Number of charge and discharge cycles", 0-65535
+        # (Hybrid Modbus RTU Protocol v4.4.1 s4.4.2.3). Was read as deci, giving a tenth of the real count
+        "number_of_cycles": Def(C.uint16, None, IR(100)),
         "min_discharge_voltage": Def(C.deci, None, IR(102)),
         "max_charge_voltage": Def(C.deci, None, IR(103)),
         "min_discharge_current": Def(C.deci, None, IR(104)),
